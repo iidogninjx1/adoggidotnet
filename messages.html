@@ -1,0 +1,48 @@
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="style.css">
+<title>messages</title>
+</head>
+
+<div class="nav"><a href="index.html">home</a> | <a href="intro.html">intro</a> | <a href="shrine.html">shrine</a> | <b>messages</b></div>
+<hr>
+<h1>leave a message</h1>
+
+<form id="msgform" class="msgform">
+<label>name (optional)<br><input type="text" name="name" maxlength="50"></label>
+<label>message<br><textarea name="message" rows="6" maxlength="2000" required></textarea></label>
+<!-- spam trap: real people never see or fill this -->
+<input type="text" name="website" class="trap" tabindex="-1" autocomplete="off">
+<button type="submit">send</button>
+<span id="status" class="small"></span>
+</form>
+
+<script>
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyrQzb5HN9GjcQMBYf1zx5zMBEBmKTo0r9bgzewFguPt3q5uxwPSLmhwsrlpK-rv46p/exec";
+
+const form = document.getElementById("msgform");
+const status = document.getElementById("status");
+
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const button = form.querySelector("button");
+  button.disabled = true;
+  status.textContent = "sending...";
+  try {
+    await fetch(SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      body: new URLSearchParams(new FormData(form)),
+    });
+    form.reset();
+    status.textContent = "sent, thx :)";
+  } catch (err) {
+    status.textContent = "didnt send, try again";
+  }
+  button.disabled = false;
+});
+</script>
+
+</html>

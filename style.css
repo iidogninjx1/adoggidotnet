@@ -41,7 +41,7 @@ td.np { color: #c0392b; font-weight: bold; }
   display: block;
 }
 
-.pics { margin-top: 10px; }
+.variants { margin-top: 10px; }
 .pic {
   display: inline-block;
   width: 190px;
@@ -57,3 +57,14 @@ td.np { color: #c0392b; font-weight: bold; }
   display: block;
 }
 .pic p { margin: 4px 0 0; font-size: 11px; }
+
+.msgform label { display: block; margin-bottom: 10px; }
+.msgform input[type=text], .msgform textarea {
+  width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  padding: 4px;
+  border: 1px solid #999;
+  background: #fff;
+}
+.msgform .trap { position: absolute; left: -9999px; }
